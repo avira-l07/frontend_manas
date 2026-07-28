@@ -1,0 +1,279 @@
+/* Pure CSS for 3D Circular Carousel Section (Our Work) - No Tailwind CSS */
+
+.our-work-section {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 32px 50px 32px;
+  background-color: #f0f9ff;
+  background-image: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 50%, #f0f9ff 100%);
+  color: #0f172a;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.our-work-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.our-work-title {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+  line-height: 1.1;
+}
+
+.our-work-subtitle {
+  font-size: 1rem;
+  color: #475569;
+  margin: 0 auto;
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+/* 3D Carousel Perspective Viewport */
+.carousel-viewport {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  margin: 0 auto;
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.carousel-viewport:active {
+  cursor: grabbing;
+}
+
+/* 3D Stage Container holding card elements */
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+/* Individual 3D Card */
+.carousel-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 346px;
+  height: 403px;
+  margin-top: -202px;
+  margin-left: -173px;
+  border-radius: 22px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border: 1.5px solid #bae6fd;
+  box-shadow: 0 10px 30px rgba(2, 132, 199, 0.12), 0 0 15px rgba(56, 189, 248, 0.15);
+  outline: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+  will-change: transform, opacity, filter;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.45s ease,
+              filter 0.45s ease,
+              box-shadow 0.45s ease,
+              border-color 0.3s ease;
+}
+
+/* Card Inner Content */
+.carousel-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+  box-sizing: border-box;
+}
+
+/* Card Image */
+.carousel-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+.carousel-card:hover .carousel-card-img,
+.carousel-card:focus-visible .carousel-card-img {
+  transform: scale(1.04);
+}
+
+/* Card Bottom Info Overlay */
+.carousel-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 20px 20px 20px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.8) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.carousel-card-tag {
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0284c7;
+}
+
+.carousel-card-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 2px 0 0 0;
+  line-height: 1.2;
+}
+
+/* Focused / Front Card Highlighting with Glowing Sky Blue Aura */
+.carousel-card:hover,
+.carousel-card.is-focused {
+  border-color: #0284c7;
+  box-shadow: 0 20px 45px rgba(2, 132, 199, 0.25),
+              0 0 25px rgba(56, 189, 248, 0.4),
+              inset 0 0 15px rgba(186, 230, 253, 0.5);
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Dimmed non-focused cards when a card is hovered/focused */
+.carousel-card.is-dimmed {
+  opacity: 0.35 !important;
+  filter: brightness(0.55) !important;
+}
+
+/* Keyboard Focus Ring */
+.carousel-card:focus-visible {
+  outline: 2.5px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* Bottom CTA Area with Hire Now button */
+.our-work-cta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 36px;
+  position: relative;
+  z-index: 20;
+}
+
+.hire-now-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.hire-now-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: linear-gradient(135deg, #c084fc 0%, #e879f9 100%);
+  box-shadow: 0 14px 30px rgba(168, 85, 247, 0.5);
+}
+
+.hire-now-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Dragging visual indicators */
+.carousel-instructions {
+  margin-top: 14px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1024px) {
+  .our-work-title {
+    font-size: 2.5rem;
+  }
+
+  .carousel-viewport {
+    height: 440px;
+    perspective: 1100px;
+  }
+
+  .carousel-card {
+    width: 320px;
+    height: 370px;
+    margin-top: -185px;
+    margin-left: -160px;
+  }
+}
+
+@media (max-width: 640px) {
+  .our-work-title {
+    font-size: 2rem;
+  }
+
+  .carousel-viewport {
+    height: 350px;
+    perspective: 850px;
+  }
+
+  .carousel-card {
+    width: 240px;
+    height: 290px;
+    margin-top: -145px;
+    margin-left: -120px;
+    border-radius: 16px;
+  }
+
+  .carousel-card-inner {
+    border-radius: 13px;
+  }
+
+  .carousel-card-info {
+    padding: 12px 10px 10px 10px;
+  }
+
+  .carousel-card-title {
+    font-size: 0.8rem;
+  }
+}
+
+/* Respect Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-card {
+    transition: none !important;
+  }
+}

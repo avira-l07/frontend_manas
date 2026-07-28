@@ -1,0 +1,59 @@
+/* ==========================================================================
+   UNIFIED SHARP CORNER SECTION SYSTEM (SEAMLESSLY CONNECTED)
+   ========================================================================== */
+
+/* Shared Reusable Section Wrapper Class - Sharp Corners & Flush Spacing */
+.editable-section-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1800px;
+  min-height: 600px;
+  margin: 0 auto;
+  padding: clamp(60px, 6vw, 100px) clamp(24px, 5vw, 80px);
+  border-radius: 0px !important;
+  overflow: hidden;
+  box-sizing: border-box;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(var(--section-rgb, 255, 255, 255), 0.85),
+      rgba(255, 255, 255, 0.60)
+    );
+  border: none;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Glass transition disabled per user requirement */
+.section-transition-glass {
+  display: none !important;
+}
+
+/* Responsive Scaling: Tablet */
+@media (max-width: 1024px) {
+  .editable-section-wrapper {
+    width: 100%;
+    padding: 56px 28px;
+    border-radius: 0px !important;
+  }
+}
+
+/* Responsive Scaling: Mobile */
+@media (max-width: 768px) {
+  .editable-section-wrapper {
+    width: 100%;
+    min-height: auto;
+    padding: 48px 20px;
+    border-radius: 0px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .editable-section-wrapper {
+    width: 100%;
+    padding: 40px 14px;
+    border-radius: 0px !important;
+  }
+}

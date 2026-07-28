@@ -1,0 +1,9 @@
+# Data directory submission storage
+data/enquiries.json
+data/*.tmp
+
+# Node dependencies & build outputs
+node_modules
+dist
+.env
+.env.local
